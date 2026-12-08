@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Finite values at both endpoints permit f(0) in the baseline and f(1) for singleton blocks. A convex function with an endpoint jump is still covered.",
+      "clause": "original-open-optimization",
+      "conclusion": "The frozen question asks for the attained maximum. Lavi’s closing paragraph reserves the general optimization problem, and the frozen manuscript specifies its precise finite partition answer.",
+      "definitions": "The entrywise objective is the sum of f over every matrix entry. A single scalar function is applied to the entire matrix, with zeros contributing f(0).",
+      "dependencies": "The original paragraph and Eq. (6.11) establish the problem’s direction and context. The rigorous answer uses the fixed trureturing reduction through a convex perspective.",
+      "hypotheses": "The real square doubly stochastic setting and ordinary rank cap come from the matrices compared in §6.4 and the setting of §6.2, Theorem 6.3. Convexity on [0,1] is the sole analytic hypothesis.",
+      "nonvacuity": "A constant function meets the analytic hypothesis and the single uniform block J_n is feasible for all allowed n and r.",
+      "quantifiers": "Each finite real-valued convex f on the closed interval [0,1] is quantified after the matrix order n and rank cap r, so the maximizing partition may depend on all three.",
+      "scope_and_credit": "Yair Lavi, arXiv:2612.02539v1, p. 23, §6.4. The finite partition formula is the registered formulation. The explicit formula for all exponents above two and general divergences are separately posed in the source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n=1, r=1 the matrix entry is 1 and the formula reduces to f(1). At r=1 the sole positive block size is n. At r=n singleton blocks are permitted.",
+      "clause": "matrix-domain-and-convexity",
+      "conclusion": "Each feasible entry lies in [0,1] by nonnegativity and its row sum. Every function on this interval can be extended arbitrarily to ℝ, and the scores and convexity use its interval values.",
+      "definitions": "Fin n indexes both matrix axes. Mathlib doublyStochastic over ℝ means nonnegative entries and unit row and column sums. Matrix.rank is rank over ℝ. The nested sums count all n² entries.",
+      "dependencies": "The frozen target imports Mathlib.Analysis.Convex.DoublyStochasticMatrix and Mathlib.LinearAlgebra.Matrix.Rank. The membership lemma exposes both unit-sum equations and nonnegativity.",
+      "hypotheses": "The order and cap are positive integers with r ≤ n. Matrix feasibility requires both stochastic equations and ordinary rank at most r. Lean asks for convexity on Set.Icc 0 1.",
+      "nonvacuity": "For every admissible pair, the matrix with each entry 1/n has both sums one and rank one. The hypothesis holds for every constant function.",
+      "quantifiers": "For each n and r with 1 ≤ r ≤ n and each f convex on [0,1], the conclusion universally compares all real Fin n by Fin n matrices with the two feasibility premises.",
+      "scope_and_credit": "The assumptions match the English and Simplified Chinese statements. This is the square nonnegative matrix setting with the rank cap on A itself. Theorem 6.3’s separate modulus extension for real or complex Z is outside this registration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For r=1 the score is n² f(1/n). For r=n one may use the n singleton blocks. An unused label contributes zero even for f(0) arbitrary. The bound permits ties.",
+      "clause": "finite-maximum-and-upper-bound",
+      "conclusion": "The finite scores have a maximizing vector and its score is a universal upper bound. The realization clause supplies a feasible matrix at that same score, establishing equality of the two maxima.",
+      "definitions": "Drop zero coordinates from an r-slot vector to obtain between one and r positive sizes. Pad any positive tuple of total n with zeros for the converse. Permutation of sizes preserves the sum. The baseline n² f(0) is included once.",
+      "dependencies": "LaviResult.exists_convex_entrywise_maximizer at ee7fa2a38c08e960e55785b88191af7a521273ca, lines 687–704, gives a maximizing label and a universal bound with a score definitionally equal to the frozen partitionScore at its fiber sizes.",
+      "hypotheses": "The comparison ranges over every finite convex f on the interval and every real doubly stochastic A of rank at most r. The size vectors have natural coordinates and the sole size constraint is total n.",
+      "nonvacuity": "The vector (n,0,…,0) has total n because r is positive. Each coordinate of any admissible vector is at most n, so the family is finite and nonempty.",
+      "quantifiers": "After fixing n, r and f, the target chooses one size vector s of total n. It compares its value with every size vector t of total n and independently bounds every feasible matrix by the score of s.",
+      "scope_and_credit": "Both language versions ask for the same maximum formula and inequality direction. Lavi’s cited §6.4 leaves the general optimization open, and the exact formula is supported by the pinned trureturing proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For zero sizes Lean’s real inverse at zero is zero and the term is multiplied by 0². Off-block entries contribute f(0). Singleton blocks contribute f(1) at their single entry.",
+      "clause": "every-partition-realized",
+      "conclusion": "An equivalence Fin n ≃ Σ b, Fin (s b) constructs all specified fibers. Each visible block has row and column sum one and rank one. The matrix factors through r labels. The s² entries in a positive block change the zero baseline by exactly s²(f(1/s)−f(0)).",
+      "definitions": "A label fiber is the finite set of indices assigned that label. Same-fiber entries are reciprocals of the fiber size and other entries are zero. A simultaneous reordering of indices displays the direct sum of the uniform J_s blocks.",
+      "dependencies": "Target.lean defines fiberSize, blockMatrix and partitionScore on lines 6–19. Solution.lean lines 9–101 realize sizes, verify feasibility and evaluate the score through top-level private lemmas.",
+      "hypotheses": "The only premise on sizes is their nonnegative integer sum n. Nonempty fibers have positive size and any unused label has no matrix entries. Feasibility and the score calculation hold for any f once the sizes are realized.",
+      "nonvacuity": "The cardinality equality from the total size n yields the equivalence for every size vector. The all-in-one-block vector already gives a feasible witness throughout the parameter range.",
+      "quantifiers": "Every admissible s has its own witness c. All r fiber cardinalities are prescribed simultaneously, including zero sizes, and each resulting witness has both feasibility properties and the exact stated score.",
+      "scope_and_credit": "Both translations require realization of every candidate score. The uniform block witness is the direct sum in the frozen prose, expressed in Lean by fiber labels and simultaneous relabeling.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5f79b76699f61e04533893ebe61d8263b1f629595612e17ea82a04eba33a77e5",
+  "repository": "lean4human/L4H-20261208-004025-C964-LaviConvexEntrywiseMaximum",
+  "reviewer_operation": "site-review-9-HNtrp3V-tLtrBhD3ptaT37fFqkf0YWC7Gpy18Ra8U",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The v1 HTML paragraph S6.SS4.p2 and p. 23 ask for optimization of general convex entrywise objectives in the setting of the preceding doubly stochastic examples and Theorem 6.3. The frozen manuscript explicitly records the finite partition formula as the proposed answer and requires an upper bound and every candidate’s realization. The Lean target carries the full domain, including ordinary real rank, both stochastic sums and arbitrary finite convex f on [0,1]. Positive parts and zero-padded vectors give the same scores, and the n² f(0) term accounts for all entries at baseline. The first conjunct realizes every size vector by a feasible labeled uniform block matrix. The second supplies a maximizing vector whose score bounds each feasible matrix, and the first then realizes that maximum. Both language versions specify these clauses. The cubic comparison and the prior row-elimination and information bounds are credited separately from the formal proof of the general reduction.",
+  "source_digest": "12b2bbce18fbfb958550a53b36fec47208290ef469968ff4cf6d4ed5be52bf01",
+  "target_id": "proposition"
+}

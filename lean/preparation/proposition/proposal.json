@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Optimizing general convex entrywise functions and treating all exponents above two calls for an additional reduction. Those questions, together with general divergences, are reserved for a separate treatment.",
+      "id": "original-open-optimization",
+      "lean_fragment": "(f : ℝ → ℝ), ConvexOn ℝ (Set.Icc 0 1) f",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let \\(n,r\\) be integers with \\(1\\le r\\le n\\). Write \\(\\mathcal D_{n,r}\\) for the real \\(n\\times n\\) matrices \\(A=(a_{ij})\\) with nonnegative entries, every row and column summing to \\(1\\), and ordinary real rank at most \\(r\\). For a finite real-valued convex function \\(f\\) on \\([0,1]\\), put \\(F_f(A)=\\sum_{i,j=1}^{n}f(a_{ij})\\).",
+      "id": "matrix-domain-and-convexity",
+      "lean_fragment": "∀ (n r : ℕ), 1 ≤ r → r ≤ n → ∀ (f : ℝ → ℝ), ConvexOn ℝ (Set.Icc 0 1) f →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove the attained maximum formula\n\\[\n\\max_{A\\in\\mathcal D_{n,r}} F_f(A)\n= n^{2}f(0)+\n\\max_{\\substack{1\\le k\\le r,\\; s_1,\\ldots,s_k\\in\\mathbb Z_{>0}\\\\s_1+\\cdots+s_k=n}}\n\\sum_{\\ell=1}^{k}s_\\ell^{2}\\bigl(f(1/s_\\ell)-f(0)\\bigr).\n\\]\nIn particular, bound every feasible matrix by the largest partition score.",
+      "id": "finite-maximum-and-upper-bound",
+      "lean_fragment": "∃ s : Fin r → ℕ, (∑ b, s b) = n ∧\n      (∀ t : Fin r → ℕ, (∑ b, t b) = n →\n        LaviConvexEntrywise.partitionScore n f t ≤ LaviConvexEntrywise.partitionScore n f s) ∧\n      ∀ A : Matrix (Fin n) (Fin n) ℝ, A ∈ doublyStochastic ℝ (Fin n) → A.rank ≤ r →\n        (∑ i, ∑ j, f (A i j)) ≤ LaviConvexEntrywise.partitionScore n f s",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each admissible tuple of block sizes, show that its score, including the baseline \\(n^2 f(0)\\), is realized by \\(J_{s_1}\\oplus\\cdots\\oplus J_{s_k}\\), where every entry of \\(J_s\\) is \\(1/s\\). A maximizing tuple then gives a feasible matrix attaining the displayed maximum.\n\nIn Lean, a size vector has \\(r\\) coordinates summing to \\(n\\), with zero sizes for unused labels. A labeling of the \\(n\\) indices realizes the prescribed sizes as fiber cardinalities and places a uniform block on each nonempty fiber.",
+      "id": "every-partition-realized",
+      "lean_fragment": "(∀ s : Fin r → ℕ, (∑ b, s b) = n →\n      ∃ c : Fin n → Fin r,\n        (∀ b, LaviConvexEntrywise.fiberSize c b = s b) ∧\n        LaviConvexEntrywise.blockMatrix c ∈ doublyStochastic ℝ (Fin n) ∧\n        (LaviConvexEntrywise.blockMatrix c).rank ≤ r ∧\n        (∑ i, ∑ j, f (LaviConvexEntrywise.blockMatrix c i j)) =\n          LaviConvexEntrywise.partitionScore n f s)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-efa494483f3c6bb383bec5cdca97c510fd5426e2",
+  "reading": {
+    "en": {
+      "contribution": "The frozen formula gives a finite comparison of integer partitions. Every candidate score has a concrete doubly stochastic realization within the rank cap, so comparing the scores determines an attained maximum.",
+      "credit": "Yair Lavi posed the general optimization question in arXiv:2612.02539v1, p. 23, §6.4. Riazanov and Vyalyi gave the row-elimination method in §4.1 and used it for mutual information in Theorem 4.1. Lavi’s §6.3 remark uses deterministic channel rounding for the marginal-sensitive information bound. The pinned trureturing proof establishes the general convex partition reduction.",
+      "motivation": "Lavi’s §6.4 cubic example shows that the maximizing block sizes can depend on the entrywise function, and the closing paragraph asks for an additional reduction for general convex objectives.",
+      "statement": "Let \\(n,r\\) be integers with \\(1\\le r\\le n\\). Write \\(\\mathcal D_{n,r}\\) for the real \\(n\\times n\\) matrices \\(A=(a_{ij})\\) with nonnegative entries, every row and column summing to \\(1\\), and ordinary real rank at most \\(r\\). For a finite real-valued convex function \\(f\\) on \\([0,1]\\), put \\(F_f(A)=\\sum_{i,j=1}^{n}f(a_{ij})\\).\n\nProve the attained maximum formula\n\\[\n\\max_{A\\in\\mathcal D_{n,r}} F_f(A)\n= n^{2}f(0)+\n\\max_{\\substack{1\\le k\\le r,\\; s_1,\\ldots,s_k\\in\\mathbb Z_{>0}\\\\s_1+\\cdots+s_k=n}}\n\\sum_{\\ell=1}^{k}s_\\ell^{2}\\bigl(f(1/s_\\ell)-f(0)\\bigr).\n\\]\nIn particular, bound every feasible matrix by the largest partition score. For each admissible tuple of block sizes, show that its score, including the baseline \\(n^2 f(0)\\), is realized by \\(J_{s_1}\\oplus\\cdots\\oplus J_{s_k}\\), where every entry of \\(J_s\\) is \\(1/s\\). A maximizing tuple then gives a feasible matrix attaining the displayed maximum.\n\nIn Lean, a size vector has \\(r\\) coordinates summing to \\(n\\), with zero sizes for unused labels. A labeling of the \\(n\\) indices realizes the prescribed sizes as fiber cardinalities and places a uniform block on each nonempty fiber.",
+      "title": "Convex entrywise maxima of doubly stochastic matrices of bounded rank (Lavi, §6.4)"
+    },
+    "zh": {
+      "contribution": "冻结公式把实双随机矩阵上的优化归约为有限多个整数分割的得分比较。每个得分都有满足秩约束的具体块矩阵实现，因此可以得到可达的最大值。",
+      "credit": "Yair Lavi 在 arXiv:2612.02539v1 第 23 页第 6.4 节提出一般凸逐项优化问题。Riazanov 与 Vyalyi 在第 4.1 节给出行消去方法，并在定理 4.1 用于互信息。Lavi 第 6.3 节评注用确定性信道舍入证明边际敏感的互信息界。固定提交中的 trureturing 证明给出一般凸目标的分割归约。",
+      "motivation": "Lavi 第 6.4 节的三次方和例子表明，取得最大值的块大小可随逐项函数而变。该节末段提出一般凸逐项目标还需要进一步归约。",
+      "statement": "设 \\(n,r\\) 为整数且 \\(1\\le r\\le n\\)。以 \\(\\mathcal D_{n,r}\\) 表示所有实 \\(n\\times n\\) 矩阵 \\(A=(a_{ij})\\) 中满足下列条件的矩阵：各项非负，每行、每列之和均为 \\(1\\)，且普通实矩阵秩至多为 \\(r\\)。对定义于 \\([0,1]\\) 上的任意有限实值凸函数 \\(f\\)，记 \\(F_f(A)=\\sum_{i,j=1}^{n}f(a_{ij})\\)。\n\n证明下列最大值公式，且最大值可以达到：\n\\[\n\\max_{A\\in\\mathcal D_{n,r}} F_f(A)\n= n^{2}f(0)+\n\\max_{\\substack{1\\le k\\le r,\\; s_1,\\ldots,s_k\\in\\mathbb Z_{>0}\\\\s_1+\\cdots+s_k=n}}\n\\sum_{\\ell=1}^{k}s_\\ell^{2}\\bigl(f(1/s_\\ell)-f(0)\\bigr).\n\\]\n具体地，证明所有可行矩阵的目标值都至多为最大的分割得分，并证明每组允许的块大小都由 \\(J_{s_1}\\oplus\\cdots\\oplus J_{s_k}\\) 达到其对应得分，其中 \\(J_s\\) 的各项均为 \\(1/s\\)，得分包含基线项 \\(n^2 f(0)\\)。取一组得分最大的块大小即可得到取等的可行矩阵。\n\nLean 用长度为 \\(r\\)、总和为 \\(n\\) 的大小向量表示分割，大小为零的坐标对应未使用的标签。给 \\(n\\) 个指标赋予标签，使各标签的纤维基数等于指定的大小，并在每个非空纤维上放置一个均匀块。",
+      "title": "有界秩双随机矩阵的凸逐项和最大值（Lavi，第 6.4 节）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-004025-C964-LaviConvexEntrywiseMaximum",
+  "review_scope": {
+    "boundary_cases": "The only size for r=1 is n and the block J_n is feasible. For n=r=1 the value is f(1). Zero coordinates contribute zero and off-block entries contribute f(0), and at r=n singleton blocks are permitted. Constants and affine functions are allowed.",
+    "correspondence": {
+      "conclusion": "For each admissible size vector a block witness has the prescribed fiber sizes, is feasible and has its exact score. A maximizing admissible size vector bounds every feasible matrix. Its own block witness therefore attains the upper bound.",
+      "correspondence": "Every positive tuple pads to an r-slot vector, and deleting zero slots recovers an admissible positive tuple. Reordering indices by label displays the uniform direct sum. Counting the s² entries in each block and retaining f(0) elsewhere gives the frozen score with the n² f(0) baseline. The English and Chinese readings agree with these clauses.",
+      "definitions": "Real square doubly stochastic matrices have nonnegative entries and unit sums along each axis. The rank cap uses ordinary rank over ℝ. F_f is the sum over all n² entries. Fiber sizes encode at most r positive parts, with zero coordinates available for unused labels.",
+      "hypotheses": "Theorem 6.3 and the cubic example supply the real square doubly stochastic rank-capped context. The target requires 1 ≤ r ≤ n and convexity of a finite real-valued function on [0,1]. Such functions are represented by total ℝ → ℝ extensions, with all pertinent values in [0,1].",
+      "reviewer": "site-review-9-HNtrp3V-tLtrBhD3ptaT37fFqkf0YWC7Gpy18Ra8U",
+      "scope": "The target answers the general convex objective in the real square doubly stochastic class under an ordinary rank cap. The source separately raises all exponents above two for explicit optimization and general divergences. Theorem 6.3’s signed or complex modulus extension belongs to its particular bounds.",
+      "source_statement": "Lavi, Vector Packing and Sharp Bounds for Matrices of Bounded Rank, arXiv:2612.02539v1, §6.4, p. 23, closing paragraph reserves optimizing general convex entrywise functions. The immutable README.md records the quoted question and the full finite partition formula as its precise registration."
+    },
+    "dependencies": "Target.lean uses Mathlib’s doubly stochastic and rank definitions. The proof invokes LaviResult.exists_convex_entrywise_maximizer from D5.S3.LinearAlgebra.Matrix.LaviConvexEntrywise at ee7fa2a38c08e960e55785b88191af7a521273ca, with top-level private lemmas that realize every size vector and compute its exact score.",
+    "domains": "Natural n and r satisfy 1 ≤ r ≤ n. Matrix indices are Fin n. The function is finite real-valued and convex on [0,1]. Candidate size vectors map Fin r to ℕ with sum n, and labelings map Fin n to Fin r.",
+    "nonvacuity": "For each allowed n and r there is the vector with first size n and all others zero, and J_n is nonnegative with both sums one and rank one. Constant f supplies an instance of convexity on the full closed interval.",
+    "preparer": "site-publication-efa494483f3c6bb383bec5cdca97c510fd5426e2",
+    "reviewer": "site-review-9-HNtrp3V-tLtrBhD3ptaT37fFqkf0YWC7Gpy18Ra8U",
+    "source_sha256": "12b2bbce18fbfb958550a53b36fec47208290ef469968ff4cf6d4ed5be52bf01",
+    "target_digest": "d0a9b035ef748a355f13b0a04e22a3f9e1ae9956d46472c36fad76b629e23859"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Yair Lavi"
+    ],
+    "locator": "§6.4, “Limits of balanced-block extremality,” closing paragraph, p. 23.",
+    "path": "README.md",
+    "prior_credit": "Lavi asks about optimizing general convex entrywise functions in the closing paragraph of §6.4. The finite partition formula is the precise formulation registered here. Lavi proves the sharp power-sum upper bound for 1 < α ≤ 2 in Theorem 6.3 and gives the cubic comparison in (6.11). Andrii Riazanov and Mikhail Vyalyi give row elimination in §4.1 and apply it to mutual information in Theorem 4.1. Lavi’s §6.3 remark combines that reduction with rounding a channel to a deterministic one for the marginal-sensitive mutual-information bound. The pinned trureturing Lean proof applies row elimination and convex perspective rounding to the general convex entrywise objective.",
+    "revision": "efa494483f3c6bb383bec5cdca97c510fd5426e2",
+    "sha256": "12b2bbce18fbfb958550a53b36fec47208290ef469968ff4cf6d4ed5be52bf01"
+  },
+  "source_digest": "12b2bbce18fbfb958550a53b36fec47208290ef469968ff4cf6d4ed5be52bf01",
+  "sources": {
+    "README.md": {
+      "sha256": "12b2bbce18fbfb958550a53b36fec47208290ef469968ff4cf6d4ed5be52bf01"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Convex.DoublyStochasticMatrix\nimport Mathlib.LinearAlgebra.Matrix.Rank\n\nopen scoped BigOperators\n\n/-- The number of matrix indices carrying the label `b`. -/\ndef LaviConvexEntrywise.fiberSize {n r : ℕ} (c : Fin n → Fin r) (b : Fin r) : ℕ :=\n  (Finset.univ.filter fun i => c i = b).card\n\n/-- The matrix with a uniform doubly stochastic block on each nonempty fiber. -/\nnoncomputable def LaviConvexEntrywise.blockMatrix {n r : ℕ}\n    (c : Fin n → Fin r) : Matrix (Fin n) (Fin n) ℝ :=\n  fun i j => if c j = c i then (LaviConvexEntrywise.fiberSize c (c i) : ℝ)⁻¹ else 0\n\n/-- The partition score includes the baseline at zero. A zero size contributes zero. -/\nnoncomputable def LaviConvexEntrywise.partitionScore (n : ℕ) {r : ℕ}\n    (f : ℝ → ℝ) (s : Fin r → ℕ) : ℝ :=\n  (n : ℝ) ^ (2 : ℕ) * f 0 +\n    ∑ b, (s b : ℝ) ^ (2 : ℕ) * (f ((s b : ℝ)⁻¹) - f 0)\n\n/-- The finite partition formula for arbitrary convex entrywise objectives in Lavi §6.4. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n r : ℕ), 1 ≤ r → r ≤ n → ∀ (f : ℝ → ℝ), ConvexOn ℝ (Set.Icc 0 1) f →\n    (∀ s : Fin r → ℕ, (∑ b, s b) = n →\n      ∃ c : Fin n → Fin r,\n        (∀ b, LaviConvexEntrywise.fiberSize c b = s b) ∧\n        LaviConvexEntrywise.blockMatrix c ∈ doublyStochastic ℝ (Fin n) ∧\n        (LaviConvexEntrywise.blockMatrix c).rank ≤ r ∧\n        (∑ i, ∑ j, f (LaviConvexEntrywise.blockMatrix c i j)) =\n          LaviConvexEntrywise.partitionScore n f s) ∧\n    ∃ s : Fin r → ℕ, (∑ b, s b) = n ∧\n      (∀ t : Fin r → ℕ, (∑ b, t b) = n →\n        LaviConvexEntrywise.partitionScore n f t ≤ LaviConvexEntrywise.partitionScore n f s) ∧\n      ∀ A : Matrix (Fin n) (Fin n) ℝ, A ∈ doublyStochastic ℝ (Fin n) → A.rank ≤ r →\n        (∑ i, ∑ j, f (A i j)) ≤ LaviConvexEntrywise.partitionScore n f s\n",
+    "state": "preparing",
+    "target_digest": "d0a9b035ef748a355f13b0a04e22a3f9e1ae9956d46472c36fad76b629e23859"
+  },
+  "target_id": "proposition"
+}
