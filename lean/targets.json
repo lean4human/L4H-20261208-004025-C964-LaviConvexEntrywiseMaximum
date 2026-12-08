@@ -24,6 +24,30 @@
           "value": "该公式把实矩阵在秩约束下的优化化为对有限多个整数分割的比较，并为每个分割得分提供显式的可行块矩阵。"
         }
       },
+      "review": {
+        "boundary_cases": "The only size for r=1 is n and the block J_n is feasible. For n=r=1 the value is f(1). Zero coordinates contribute zero and off-block entries contribute f(0), and at r=n singleton blocks are permitted. Constants and affine functions are allowed.",
+        "correspondence": {
+          "conclusion": "For each admissible size vector a block witness has the prescribed fiber sizes, is feasible and has its exact score. A maximizing admissible size vector bounds every feasible matrix. Its own block witness therefore attains the upper bound.",
+          "correspondence": "Every positive tuple pads to an r-slot vector, and deleting zero slots recovers an admissible positive tuple. Reordering indices by label displays the uniform direct sum. Counting the s² entries in each block and retaining f(0) elsewhere gives the frozen score with the n² f(0) baseline. The English and Chinese readings agree with these clauses.",
+          "definitions": "Real square doubly stochastic matrices have nonnegative entries and unit sums along each axis. The rank cap uses ordinary rank over ℝ. F_f is the sum over all n² entries. Fiber sizes encode at most r positive parts, with zero coordinates available for unused labels.",
+          "hypotheses": "Theorem 6.3 and the cubic example supply the real square doubly stochastic rank-capped context. The target requires 1 ≤ r ≤ n and convexity of a finite real-valued function on [0,1]. Such functions are represented by total ℝ → ℝ extensions, with all pertinent values in [0,1].",
+          "reviewer": "site-review-9-HNtrp3V-tLtrBhD3ptaT37fFqkf0YWC7Gpy18Ra8U",
+          "scope": "The target answers the general convex objective in the real square doubly stochastic class under an ordinary rank cap. The source separately raises all exponents above two for explicit optimization and general divergences. Theorem 6.3’s signed or complex modulus extension belongs to its particular bounds.",
+          "source_statement": "Lavi, Vector Packing and Sharp Bounds for Matrices of Bounded Rank, arXiv:2612.02539v1, §6.4, p. 23, closing paragraph reserves optimizing general convex entrywise functions. The immutable README.md records the quoted question and the full finite partition formula as its precise registration."
+        },
+        "dependencies": "Target.lean uses Mathlib’s doubly stochastic and rank definitions. The proof invokes LaviResult.exists_convex_entrywise_maximizer from D5.S3.LinearAlgebra.Matrix.LaviConvexEntrywise at ee7fa2a38c08e960e55785b88191af7a521273ca, with top-level private lemmas that realize every size vector and compute its exact score.",
+        "domains": "Natural n and r satisfy 1 ≤ r ≤ n. Matrix indices are Fin n. The function is finite real-valued and convex on [0,1]. Candidate size vectors map Fin r to ℕ with sum n, and labelings map Fin n to Fin r.",
+        "evidence": {
+          "audit_sha256": "0c3dfac21a5a64d67d456cca72f184d22b2e6ecc118e9fa4d3d8ef7bb8094176",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5f79b76699f61e04533893ebe61d8263b1f629595612e17ea82a04eba33a77e5"
+        },
+        "nonvacuity": "For each allowed n and r there is the vector with first size n and all others zero, and J_n is nonnegative with both sums one and rank one. Constant f supplies an instance of convexity on the full closed interval.",
+        "preparer": "site-publication-efa494483f3c6bb383bec5cdca97c510fd5426e2",
+        "reviewer": "site-review-9-HNtrp3V-tLtrBhD3ptaT37fFqkf0YWC7Gpy18Ra8U",
+        "source_sha256": "12b2bbce18fbfb958550a53b36fec47208290ef469968ff4cf6d4ed5be52bf01",
+        "target_digest": "d0a9b035ef748a355f13b0a04e22a3f9e1ae9956d46472c36fad76b629e23859"
+      },
       "source": {
         "authors": [
           "Yair Lavi"
@@ -34,7 +58,7 @@
         "revision": "efa494483f3c6bb383bec5cdca97c510fd5426e2",
         "sha256": "12b2bbce18fbfb958550a53b36fec47208290ef469968ff4cf6d4ed5be52bf01"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d0a9b035ef748a355f13b0a04e22a3f9e1ae9956d46472c36fad76b629e23859"
     }
   }
